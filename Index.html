@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171923">
+<title>Satu Misi: Bikin Kamu Senyum</title>
+<style>
+:root{--bg:#11131b;--panel:#1b1e29;--muted:#aeb3c2;--pink:#ff8eae;--cream:#fff4e8;--line:#343847}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#493044 0%,#171923 48%,#10121a 100%);color:var(--cream);font-family:Arial,sans-serif;min-height:100vh}
+.wrap{width:min(760px,92%);margin:auto;padding:34px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.dot{width:8px;height:8px;border-radius:50%;background:#8ed9b4;display:inline-block;margin-right:7px;box-shadow:0 0 12px #8ed9b4}
+.hero{text-align:center;padding:70px 12px 42px}.eyebrow{color:var(--pink);font-size:12px;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(35px,8vw,60px);line-height:1.06;margin:16px 0 18px;letter-spacing:-2px}.hero h1 span{color:var(--pink)}.hero p{max-width:520px;margin:auto;color:#c4c7d1;line-height:1.8;font-size:15px}
+.card{background:linear-gradient(145deg,#202330,#191c26);border:1px solid var(--line);border-radius:22px;padding:25px;margin:18px 0;box-shadow:0 18px 55px #0003}.card h2{font-size:20px;margin:0 0 12px}.card p{color:#c5c8d2;line-height:1.75;margin:8px 0}.note{border-left:3px solid var(--pink);padding:12px 15px;background:#ff8eae0c;border-radius:0 12px 12px 0;color:#f7dce5;line-height:1.7;margin-top:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button{border:0;border-radius:12px;padding:13px 18px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px)}.primary{background:var(--pink);color:#24151c}.secondary{background:#2b2f3d;color:#f5e9e9;border:1px solid #414658}
+.hidden{display:none}.gamehead{display:flex;justify-content:space-between;gap:10px;align-items:center}.score{color:var(--pink);font-weight:bold}.arena{height:220px;border-radius:16px;background:radial-gradient(circle at center,#393044,#242735);border:1px solid #484052;position:relative;overflow:hidden;margin-top:15px;touch-action:manipulation}.heart{position:absolute;font-size:34px;cursor:pointer;user-select:none;filter:drop-shadow(0 5px 10px #0005);animation:pop .25s ease}@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.small{font-size:12px;color:var(--muted)}.result{margin-top:14px;color:#ffd8e5;min-height:24px;line-height:1.6}.final{text-align:center;padding:38px 20px}.final .big{font-size:45px}.footer{text-align:center;color:#777e90;font-size:11px;margin-top:35px;line-height:1.8}
+input{background:#11141d;border:1px solid #3c4050;border-radius:10px;padding:12px;color:white;width:100%;font:14px Arial;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>✦ catatan kecil</span><span><i class="dot"></i> dibuat dengan niat baik</span></div>
+  <header class="hero">
+    <div class="eyebrow">Untuk seseorang yang penting</div>
+    <h1>Aku punya satu<br><span>misi kecil.</span></h1>
+    <p>Bukan misi menyelesaikan masalah dalam satu klik. Cuma ingin menyampaikan maaf dengan cara yang sedikit lebih kreatif… dan semoga berhasil mencuri satu senyum darimu.</p>
+  </header>
+  <section class="card">
+    <h2>Hai, kamu. ❤️</h2>
+    <p>Aku tahu kamu sedang marah, dan mungkin ada hal dari sikap atau perkataanku yang bikin kamu kecewa. Aku minta maaf, ya.</p>
+    <p>Aku nggak mau menganggap perasaanmu sepele, apalagi memaksa kamu langsung baik-baik saja. Aku mau belajar memahami bagian mana yang sudah aku buat terasa nggak enak buat kamu.</p>
+    <div class="note">Aku nggak minta kamu melupakan masalahnya sekarang. Aku cuma berharap suatu saat nanti kita bisa ngobrol baik-baik, saat kamu sudah siap.</div>
+    <p>Dan soal aku yang kadang menyebalkan… sepertinya fitur itu perlu segera diperbaiki. Sayangnya belum ada tombol <b>uninstall sifat ngeselin</b>. 😭</p>
+    <div class="actions">
+      <button class="primary" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">Coba game kecilnya ↓</button>
+      <button class="secondary" onclick="showJoke()">Tekan kalau butuh ketawa</button>
+    </div>
+    <div class="result" id="joke"></div>
+  </section>
+
+  <section class="card" id="game">
+    <div class="gamehead"><h2>Mini game: Tangkap hati 💗</h2><div class="score">Skor: <span id="score">0</span>/10</div></div>
+    <p>Ketuk hati yang muncul sebanyak 10 kali. Tenang, ini satu-satunya kejar-kejaran yang aku minta hari ini. 😅</p>
+    <div class="small" id="status">Tekan tombol mulai untuk bermain.</div>
+    <div class="arena" id="arena" aria-label="Area permainan"></div>
+    <div class="actions"><button class="primary" id="start" onclick="startGame()">Mulai main</button><button class="secondary" onclick="resetGame()">Ulangi</button></div>
+    <div class="result" id="gameResult"></div>
+  </section>
+
+  <section class="card">
+    <h2>Satu hal yang ingin aku jaga</h2>
+    <p>Aku ingin hubungan ini jadi tempat kita merasa didengar, bukan tempat saling menebak atau saling menyakiti. Aku akan berusaha membuktikannya lewat sikap, bukan cuma lewat kata-kata manis di halaman web.</p>
+    <p>Kalau kamu butuh waktu, aku hormati. Nggak perlu membalas sekarang.</p>
+  </section>
+  <section class="card final">
+    <div class="big">🫶</div>
+    <h2>Semoga harimu pelan-pelan membaik.</h2>
+    <p>Maaf ya. Aku tetap berharap ada kesempatan untuk memperbaiki keadaan, dengan cara yang lebih dewasa dan lebih baik.</p>
+    <p class="small">— dari seseorang yang sedang belajar jadi lebih baik</p>
+  </section>
+  <div class="footer">Dibuat dengan tulus, sedikit humor, dan tanpa deadline untuk memaafkan.<br>© A little apology page</div>
+</div>
+<script>
+let score=0, timer=null, playing=false, spawned=0;
+const arena=document.getElementById('arena');
+function showJoke(){
+ const jokes=[
+  'Aku sudah cek Google: ternyata cara memperbaiki suasana hati bukan dengan “yaudah terserah”. Catatan penting. 📝',
+  'Kalau minta maaf ada olimpiadenya, aku ikut. Tapi kali ini aku lebih memilih membuktikannya daripada cuma mengejar medali. 🥲',
+  'Aku mau kirim bunga, tapi takut bunganya ikut kena block. Jadi sementara ini aku kirim niat baik dulu. 🌷'
+ ];
+ document.getElementById('joke').textContent=jokes[Math.floor(Math.random()*jokes.length)];
+}
+function spawn(){
+ if(!playing)return;
+ const h=document.createElement('button');h.className='heart';h.type='button';h.textContent=['💗','💖','💕','❤️'][Math.floor(Math.random()*4)];
+ h.style.left=(5+Math.random()*82)+'%';h.style.top=(8+Math.random()*70)+'%';h.style.background='transparent';h.style.padding='3px';
+ h.onclick=()=>{if(!playing)return;score++;document.getElementById('score').textContent=score;h.remove();if(score>=10)finishGame();else spawn();};
+ arena.appendChild(h);
+ setTimeout(()=>{if(h.isConnected){h.remove();if(playing)spawn()}},1250);
+}
+function startGame(){resetGame();playing=true;document.getElementById('status').textContent='Gas! Tangkap 10 hati sebelum kabur.';document.getElementById('start').textContent='Sedang bermain…';document.getElementById('start').disabled=true;spawn();timer=setTimeout(()=>{if(playing){playing=false;arena.innerHTML='';document.getElementById('status').textContent='Waktu habis!';document.getElementById('gameResult').textContent='Skormu '+score+'/10. Nggak apa-apa, yang penting sudah mencoba. Mau coba lagi?';document.getElementById('start').disabled=false;document.getElementById('start').textContent='Main lagi';}},20000);}
+function finishGame(){playing=false;clearTimeout(timer);arena.innerHTML='✨';document.getElementById('status').textContent='Misi selesai!';document.getElementById('gameResult').textContent='Kamu berhasil menangkap 10 hati! Semoga hari ini ada satu alasan kecil untuk tersenyum. 💗';document.getElementById('start').disabled=false;document.getElementById('start').textContent='Main lagi';}
+function resetGame(){playing=false;clearTimeout(timer);score=0;document.getElementById('score').textContent='0';arena.innerHTML='';document.getElementById('status').textContent='Tekan tombol mulai untuk bermain.';document.getElementById('gameResult').textContent='';document.getElementById('start').disabled=false;document.getElementById('start').textContent='Mulai main';}
+</script>
+</body>
+</html>
